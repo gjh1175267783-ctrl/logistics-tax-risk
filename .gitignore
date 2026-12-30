@@ -1,0 +1,13 @@
+# Keep tax returns, working papers and downloaded reports out of commits.
+*.xls*
+*.doc*
+*.pdf
+*.azw*
+*.zip
+*.csv
+!examples/demo.csv
+.env*
+private/
+node_modules/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="description" content="用 15 项指标排查物流企业的税收风险，交叉核对账表、运单、成本和合同。内置虚构案例，支持本地 CSV。">
+  <title>运衡 · 物流企业税收风控</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="src/model.js"></script>
+  <script defer src="src/csv.js"></script>
+  <script defer src="src/app.js"></script>
+</head>
+<body>
+<header><div class="wrap head">
+  <div class="brand"><img src="assets/mark.svg" width="35" alt="">运衡<span>物流税收风控</span></div>
+  <nav aria-label="主导航">
+    <button data-page="home">风险总览</button><button data-page="compare">账表核对</button>
+    <button data-page="data">数据录入</button><button data-page="settings">预警设置</button>
+  </nav>
+  <div class="tools"><span class="local"><i data-icon="shield"></i>仅本机计算</span>
+    <button id="export" class="primary"><i data-icon="download"></i>导出报告</button></div>
+</div></header>
+<main class="wrap">
+  <noscript>请开启 JavaScript 后使用本工具。</noscript>
+  <div class="title">
+    <div><h1 id="page-title">风险总览</h1><span id="period"></span></div>
+    <div class="tools"><label class="select"><i data-icon="package"></i><select id="source" aria-label="选择案例">
+      <option value="demo">模拟案例 · 综合物流</option><option value="steady">模拟案例 · 平稳运营</option>
+      <option value="local" disabled>本地数据</option><option value="blank">新建空白数据</option>
+    </select></label><button id="import"><i data-icon="upload"></i>导入 CSV</button></div>
+  </div>
+  <section id="home">
+    <div class="summary">
+      <article class="hero">
+        <div class="hero-title"><span class="pulse"></span>本期预警指标</div>
+        <div class="hero-number"><b id="count"></b><span>/ 15 项</span><strong id="grade"></strong></div>
+        <div class="meta" id="meta"></div>
+        <button id="review">查看预警<i data-icon="right"></i></button>
+      </article>
+      <article class="panel groups">
+        <div class="between"><h2>各环节预警分布</h2><span>预警 / 指标数</span></div>
+        <div id="bars"></div>
+      </article>
+    </div>
+    <div class="panel ledger" id="detail">
+      <div class="between section-header"><h2>指标明细</h2>
+        <div class="tools">
+          <div class="filters" id="filters" role="group" aria-label="指标状态"></div>
+          <label class="select"><i data-icon="filter"></i><select id="category" aria-label="筛选业务环节"><option value="">全部环节</option></select></label>
+        </div>
+      </div>
+      <div id="indicators"></div>
+    </div>
+  </section>
+  <section id="compare" hidden></section>
+  <section id="data" hidden>
+    <div class="panel pad">
+      <div class="between"><h2>年度汇总数据</h2><div class="tools">
+        <button id="template">空白模板</button><button id="save-data">导出当前数据</button></div></div>
+      <p>金额用元，运单用整单。空白代表未知，0 代表实际为零。仅同比指标需要最早一年的数据。</p>
+      <p>账税口径调整净额填写已解释的差异，从营业收入调增至应税销售额填正数，调减填负数。</p>
+      <label class="year">本期年度 <input id="year" type="number" min="1902" max="9999" step="1"></label>
+      <div id="input-list"></div>
+    </div>
+  </section>
+  <section id="settings" hidden>
+    <div class="panel pad">
+      <div class="between"><h2>指标参考区间</h2><button id="reset">填入默认值</button></div>
+      <p>上下限均含边界，单侧不限时留空。百分数直接填写数值，例如 5 代表 5%。示例取自竞赛模型的调整版本，请按业务口径校准。</p>
+      <p>全量可计算时，预警 1–2 项为低关注，3–5 项为中关注，6 项及以上为高关注。数据不足时保留单项结果，暂停整体评级。</p>
+      <div id="limits"></div>
+    </div>
+  </section>
+  <div id="actions" class="panel between" hidden>
+    <span id="validation" role="alert">更改仅在当前页面有效</span>
+    <div class="tools"><button id="cancel">取消</button><button class="primary" id="apply">应用并查看结果</button></div>
+  </div>
+  <footer>竞赛案例改编 · 示例阈值仅供教学与内部复核，不构成纳税结论。<span>刷新会清空修改，请及时导出。</span></footer>
+</main>
+<dialog id="modal" aria-labelledby="modal-title">
+  <div class="between"><h2 id="modal-title"></h2><button id="close" aria-label="关闭">×</button></div>
+  <div id="modal-content"></div>
+</dialog>
+<input hidden id="file" type="file" accept=".csv,text/csv">
+<div id="print"></div>
+</body></html>
